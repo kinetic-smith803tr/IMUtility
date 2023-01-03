@@ -32,9 +32,8 @@
  *
  ****************************************************************************/
 
-#ifndef BOOTLOADER_UTILITY_INC_JSON_H_
-#define BOOTLOADER_UTILITY_INC_JSON_H_
-
+#ifndef UTILITY_JSON_H_
+#define UTILITY_JSON_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -46,4 +45,4 @@ bool Json_endString(char* buffer, size_t buffer_size);
 bool Json_findByKey(char* buffer,  size_t buffer_size, char* key, char* value, size_t max_value_size);
 
 
-#endif /* BOOTLOADER_UTILITY_INC_JSON_H_ */
+#endif /* UTILITY_JSON_H_ */
