@@ -34,20 +34,7 @@
 
 #include "heap_sort.h"
 
-static void
-SwapElements(void* first, void* second, const unsigned int size) {
-    unsigned char temp;
-    // cppcheck-suppress misra-c2012-11.5; cast to unsigned char* will not break strict aliasing rule
-    unsigned char* first_element = (unsigned char*)first;
-    // cppcheck-suppress misra-c2012-11.5; cast to unsigned char* will not break strict aliasing rule
-    unsigned char* second_element = (unsigned char*)second;
-    unsigned int index = size;
-    while ((index--) != 0U) {
-        temp = first_element[index];
-        first_element[index] = second_element[index];
-        second_element[index] = temp;
-    }
-}
+#include "utils.h"
 
 static void
 Heapify(void* buffer, const int n, const int i, const unsigned int element_size, bool (*compareFun)(void*, void*)) {
@@ -72,7 +59,7 @@ Heapify(void* buffer, const int n, const int i, const unsigned int element_size,
         }
 
         if (largest != index) {
-            SwapElements(&elements[index * (int)element_size], &elements[largest * (int)element_size], element_size);
+            Utils_SwapElements(&elements[index * (int)element_size], &elements[largest * (int)element_size], element_size);
             index = largest;
         } else {
             continue_iterating = false;
@@ -90,7 +77,7 @@ HeapSort_sort(void* buffer, const int number_of_elements, const unsigned int ele
     }
 
     for (i = number_of_elements - 1; i >= 0; --i) {
-        SwapElements(&elements[0], &elements[i * (int)element_size], element_size);
+        Utils_SwapElements(&elements[0], &elements[i * (int)element_size], element_size);
         Heapify(elements, i, 0, element_size, compareFun);
     }
 }

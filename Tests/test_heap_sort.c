@@ -5,6 +5,8 @@
 #include "unity.h"
 #include "unity_fixture.h"
 
+#include "Helper/sort_functions.h"
+
 TEST_GROUP(HeapSort);
 
 TEST_SETUP(HeapSort) {
@@ -17,36 +19,6 @@ TEST_GROUP_RUNNER(HeapSort) {
     RUN_TEST_CASE(HeapSort, HeapSort_int);
     RUN_TEST_CASE(HeapSort, HeapSort_double);
     RUN_TEST_CASE(HeapSort, HeapSort_uint64);
-}
-
-bool CompareInt(void* first, void* second) {
-    bool ret_val = false;
-    int* first_element = first;
-    int* second_element = second;
-    if (*first_element > *second_element) {
-        ret_val = true;
-    }
-    return ret_val;
-}
-
-bool CompareDouble(void* first, void* second) {
-    bool ret_val = false;
-    double* first_element = first;
-    double* second_element = second;
-    if (*first_element > *second_element) {
-        ret_val = true;
-    }
-    return ret_val;
-}
-
-bool CompareUint64(void* first, void* second) {
-    bool ret_val = false;
-    uint64_t* first_element = first;
-    uint64_t* second_element = second;
-    if (*first_element > *second_element) {
-        ret_val = true;
-    }
-    return ret_val;
 }
 
 TEST(HeapSort, HeapSort_int) {
