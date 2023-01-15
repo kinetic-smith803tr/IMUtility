@@ -35,8 +35,7 @@
 #ifndef UTILITY_CRC32_H_
 #define UTILITY_CRC32_H_
 
-#include <stdint.h>
-#include <stdbool.h>
+#include "typedefs.h"
 
 uint32_t CalculateCRC32(
     const uint8_t* crc_data_ptr,
