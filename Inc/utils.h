@@ -57,4 +57,6 @@ void Utils_Deserialize8BE(const byte_t* buf, uint8_t* value);
 void Utils_SerializeBlobLE(byte_t* buf, const byte_t* src, uint32_t size);
 void Utils_DeserializeBlobLE(const byte_t* buf, byte_t* dst, uint32_t size);
 
+uint32_t Utils_BitReflect(uint32_t data, uint8_t n_bits);
+
 #endif /* UTILITY_UTILS_H_ */
